@@ -1,5 +1,8 @@
 # Spotify Memory
 
+**Project maintainer:** Dibyajyoti Roy  
+**Project type:** Group-developed project; original Git contribution history is preserved.
+
 The FastAPI server and recommendation scorer run in Python. The existing HTML, JavaScript and CSS frontend and SQLite schema are unchanged. Node is only needed for the optional existing browser regression test. The evaluation notebook reads the same SQLite workspace format.
 
 Spotify Memory recommends songs, podcast episodes and playlists using your favourite artists, recent searches and item feedback. Try searching for **Ek Chumma** or **Blinding Lights**, play a result, then use **⋯ → View source** to see why it appeared.
