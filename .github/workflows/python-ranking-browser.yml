@@ -1,0 +1,36 @@
+name: Python ranking browser test
+on: [push, pull_request]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install playwright
+      - name: Check guest Home and search in Chrome
+        run: |
+          node server.js > /tmp/spotify-browser-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health/ready
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(channel="chrome")
+              page = browser.new_page()
+              page.goto("http://127.0.0.1:8000", wait_until="domcontentloaded")
+              def feed(response):
+                  return response.url.endswith("/v1/feed")
+              with page.expect_response(feed) as home:
+                  page.get_by_role("button", name="Try demo").click()
+              assert home.value.ok and home.value.json()["items"]
+              with page.expect_response(feed) as search:
+                  page.locator("#search").fill("Ek Chumma")
+                  page.locator("#search").press("Enter")
+              assert search.value.ok and search.value.json()["items"]
+              card = page.locator("article.musiccard").filter(has_text="Ek Chumma").first
+              card.locator("summary").click()
+              card.get_by_role("button", name="View source").click()
+              browser.close()
+          PY
