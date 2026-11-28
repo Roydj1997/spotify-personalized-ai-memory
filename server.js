@@ -1,3 +1,4 @@
+import {pythonRanking} from './backend/python-ranking.js';
 import {accountSession} from './backend/accounts.js';
 import {createSpotifySearch} from './backend/spotify.js';
 import http from 'node:http';
@@ -10,7 +11,7 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 try {process.loadEnvFile(path.join(root,'.env'));} catch(e) {if(e.code!=='ENOENT') throw e;}
 const db=openLocal(process.env.DATABASE_PATH || path.join(root,'runtime','memory.sqlite'));
 db.prepare('CREATE TABLE IF NOT EXISTS accounts(email TEXT PRIMARY KEY, subject TEXT UNIQUE NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL)').run();
-const env={DB:db,accountSession,spotifySearch:createSpotifySearch(process.env.SPOTIFY_CLIENT_ID,process.env.SPOTIFY_CLIENT_SECRET)};
+const env={ranking:pythonRanking,DB:db,accountSession,spotifySearch:createSpotifySearch(process.env.SPOTIFY_CLIENT_ID,process.env.SPOTIFY_CLIENT_SECRET)};
 const files={'/':['frontend/index.html','text/html'], '/app.js':['frontend/app.js','text/javascript'], '/style.css':['frontend/style.css','text/css']};
 const asset=(url,method)=>{
   const f=Object.hasOwn(files,url) && files[url];

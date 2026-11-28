@@ -1,5 +1,7 @@
 # Spotify Memory
 
+The Node.js server runs the recommendation scorer in Python 3. Install Python 3 alongside Node for local use, or use the Docker image. Set `PYTHON_BIN` to override the interpreter path. The evaluation notebook reads the same SQLite workspace format using Python.
+
 Spotify Memory recommends songs, podcast episodes and playlists using your favourite artists, recent searches and item feedback. Try searching for **Ek Chumma** or **Blinding Lights**, play a result, then use **⋯ → View source** to see why it appeared.
 
 [Open the listening workspace](https://spotify-personalized-ai-memory.onrender.com)
