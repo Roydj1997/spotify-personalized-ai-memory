@@ -12,5 +12,6 @@
     "test": "python -m pytest -q && node --test tests/browser.test.js",
     "evaluate": "python scripts/evaluate.py",
     "build": "python scripts/build.py"
-  }
+  },
+  "maintainer": "Dibyajyoti Roy"
 }
