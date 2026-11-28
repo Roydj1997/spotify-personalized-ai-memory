@@ -29,7 +29,8 @@ jobs:
                   page.locator("#search").fill("Ek Chumma")
                   page.locator("#search").press("Enter")
               assert search.value.ok and search.value.json()["items"]
-              page.locator("summary").first.click()
-              page.get_by_text("View source", exact=True).first.click()
+              card = page.locator("article.musiccard").filter(has_text="Ek Chumma").first
+              card.locator("summary").click()
+              card.get_by_role("button", name="View source").click()
               browser.close()
           PY
