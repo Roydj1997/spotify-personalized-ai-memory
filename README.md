@@ -1,4 +1,4 @@
-# Spotify Memory
+# Spotify AI Memory
 
 **Project maintainer:** Dibyajyoti Roy  
 **Project type:** Group-developed project; original Git contribution history is preserved.
